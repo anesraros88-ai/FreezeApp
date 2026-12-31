@@ -3,10 +3,10 @@
  * @date 2026-05-26
  * @desc 乱序操控器：按会话缓冲数据包，用"与前一个包交换"方式模拟网络乱序
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.vpn.packet.IpHeader
-import com.awu.weaknet.vpn.packet.IpPacket
+import com.raros.vpn.packet.IpHeader
+import com.raros.vpn.packet.IpPacket
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.random.Random
 

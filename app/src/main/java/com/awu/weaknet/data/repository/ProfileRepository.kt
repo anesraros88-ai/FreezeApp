@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 配置文件仓库：基于 DataStore Preferences 实现用户自定义配置的持久化存储与读取
  */
-package com.awu.weaknet.data.repository
+package com.raros.data.repository
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -11,9 +11,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.awu.weaknet.data.model.DnsFaultType
-import com.awu.weaknet.data.model.NetworkCondition
-import com.awu.weaknet.data.model.NetworkProfile
+import com.raros.data.model.DnsFaultType
+import com.raros.data.model.NetworkCondition
+import com.raros.data.model.NetworkProfile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray

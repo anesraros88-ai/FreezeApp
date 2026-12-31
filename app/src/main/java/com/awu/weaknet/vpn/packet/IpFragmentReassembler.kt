@@ -3,9 +3,9 @@
  * @date 2026-05-26
  * @desc IP 分片重组器：收集同一原始包的所有分片，重组为完整 IP 包后返回给处理器
  */
-package com.awu.weaknet.vpn.packet
+package com.raros.vpn.packet
 
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 
 /**
  * IP 分片重组器。

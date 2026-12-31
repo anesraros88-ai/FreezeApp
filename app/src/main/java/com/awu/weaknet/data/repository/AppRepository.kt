@@ -3,10 +3,10 @@
  * @date 2026-05-26
  * @desc 应用仓库：通过 PackageManager 查询设备已安装应用列表，支持按名称过滤搜索
  */
-package com.awu.weaknet.data.repository
+package com.raros.data.repository
 
 import android.content.pm.PackageManager
-import com.awu.weaknet.data.model.AppInfo
+import com.raros.data.model.AppInfo
 
 class AppRepository(private val packageManager: PackageManager) {
 

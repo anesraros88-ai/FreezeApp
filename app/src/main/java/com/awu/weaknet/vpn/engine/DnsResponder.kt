@@ -3,9 +3,9 @@
  * @date 2026-05-26
  * @desc DNS 响应构造器：根据查询报文构造伪造的 DNS 响应，用于模拟 DNS 超时、失败和劫持
  */
-package com.awu.weaknet.vpn.engine
+package com.raros.vpn.engine
 
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 
 /**
  * DNS 响应构造器：根据查询报文构造伪造的 DNS 响应。

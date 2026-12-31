@@ -3,9 +3,9 @@
  * @date 2026-05-26
  * @desc 重复包操控器：按概率复制数据包，模拟网络中常见的重复传输现象
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.vpn.packet.IpPacket
+import com.raros.vpn.packet.IpPacket
 import kotlin.random.Random
 
 /**

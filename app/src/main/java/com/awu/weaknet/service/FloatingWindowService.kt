@@ -1,7 +1,7 @@
 /**
  * خدمة النافذة العائمة: 3 أزرار (Freeze / Ghost / Speed) كيما NEXA
  */
-package com.awu.weaknet.service
+package com.raros.service
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -40,10 +40,10 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.awu.weaknet.MainActivity
-import com.awu.weaknet.R
-import com.awu.weaknet.ui.theme.WeakNetTheme
-import com.awu.weaknet.vpn.WeakNetVpnService
+import com.raros.MainActivity
+import com.raros.R
+import com.raros.ui.theme.WeakNetTheme
+import com.raros.vpn.WeakNetVpnService
 import kotlinx.coroutines.flow.collect
 
 class DragFrameLayout(context: android.content.Context) : FrameLayout(context) {

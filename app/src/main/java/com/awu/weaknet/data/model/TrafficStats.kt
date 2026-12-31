@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 流量统计数据模型：记录上下行速率、包数量和活跃会话数
  */
-package com.awu.weaknet.data.model
+package com.raros.data.model
 
 data class TrafficStats(
     val totalBytesSent: Long = 0,

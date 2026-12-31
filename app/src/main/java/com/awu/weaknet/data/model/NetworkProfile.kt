@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 网络配置文件数据模型：包含 12 种预设场景（2G/3G/4G弱/地铁/电梯等）及用户自定义配置
  */
-package com.awu.weaknet.data.model
+package com.raros.data.model
 
 import java.util.UUID
 

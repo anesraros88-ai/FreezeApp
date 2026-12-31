@@ -3,12 +3,12 @@
  * @date 2026-05-26
  * @desc VPN 全局状态持有者：进程级单例，通过 StateFlow 桥接 Activity、VPN 服务和悬浮窗
  */
-package com.awu.weaknet.service
+package com.raros.service
 
-import com.awu.weaknet.data.model.DelayModel
-import com.awu.weaknet.data.model.LossModel
-import com.awu.weaknet.data.model.NetworkProfile
-import com.awu.weaknet.data.model.TrafficStats
+import com.raros.data.model.DelayModel
+import com.raros.data.model.LossModel
+import com.raros.data.model.NetworkProfile
+import com.raros.data.model.TrafficStats
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

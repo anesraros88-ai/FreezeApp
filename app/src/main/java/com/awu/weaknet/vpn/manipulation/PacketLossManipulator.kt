@@ -3,10 +3,10 @@
  * @date 2026-05-26
  * @desc 丢包操控器：支持随机丢包（伯努利）和突发丢包（Gilbert 模型）两种模式
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.data.model.LossModel
-import com.awu.weaknet.vpn.packet.IpPacket
+import com.raros.data.model.LossModel
+import com.raros.vpn.packet.IpPacket
 import kotlin.random.Random
 
 /**

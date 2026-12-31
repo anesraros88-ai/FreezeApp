@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 配置列表页面：展示用户自定义配置文件，支持新增、编辑和删除操作
  */
-package com.awu.weaknet.ui.screen
+package com.raros.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -17,9 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.awu.weaknet.data.model.NetworkProfile
-import com.awu.weaknet.data.repository.ProfileRepository
-import com.awu.weaknet.service.VpnStateHolder
+import com.raros.data.model.NetworkProfile
+import com.raros.data.repository.ProfileRepository
+import com.raros.service.VpnStateHolder
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -259,7 +259,7 @@ private fun ProfileConditionSummary(profile: NetworkProfile) {
     if (c.reorderBufferSize > 0) parts.add("乱序×${c.reorderBufferSize}")
     if (c.tamperPercent > 0) parts.add("篡改${c.tamperPercent}%")
     if (c.disconnectEnabled) parts.add("闪断${c.disconnectIntervalMs / 1000}s/${c.disconnectDurationMs / 1000}s")
-    if (c.dnsFaultType != com.awu.weaknet.data.model.DnsFaultType.NONE)
+    if (c.dnsFaultType != com.raros.data.model.DnsFaultType.NONE)
         parts.add("DNS:${c.dnsFaultType.label}")
 
     if (parts.isEmpty()) {

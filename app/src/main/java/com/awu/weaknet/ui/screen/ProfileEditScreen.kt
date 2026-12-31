@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 配置编辑页面：新建或编辑自定义网络配置文件，支持全部网络参数的滑块调节
  */
-package com.awu.weaknet.ui.screen
+package com.raros.ui.screen
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -20,9 +20,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.awu.weaknet.data.model.DnsFaultType
-import com.awu.weaknet.data.model.NetworkCondition
-import com.awu.weaknet.data.model.NetworkProfile
+import com.raros.data.model.DnsFaultType
+import com.raros.data.model.NetworkCondition
+import com.raros.data.model.NetworkProfile
 import androidx.compose.ui.unit.sp
 
 @Composable

@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 主页面：场景预设选择、自定义参数配置（延迟/丢包/节流/闪断/DNS故障）和 VPN 启停控制
  */
-package com.awu.weaknet.ui.screen
+package com.raros.ui.screen
 
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
@@ -25,14 +25,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.awu.weaknet.PermissionUiState
-import com.awu.weaknet.data.model.DelayModel
-import com.awu.weaknet.data.model.DnsFaultType
-import com.awu.weaknet.data.model.LossModel
-import com.awu.weaknet.data.model.NetworkCondition
-import com.awu.weaknet.data.model.NetworkProfile
-import com.awu.weaknet.service.VpnStateHolder
-import com.awu.weaknet.vpn.WeakNetVpnService
+import com.raros.PermissionUiState
+import com.raros.data.model.DelayModel
+import com.raros.data.model.DnsFaultType
+import com.raros.data.model.LossModel
+import com.raros.data.model.NetworkCondition
+import com.raros.data.model.NetworkProfile
+import com.raros.service.VpnStateHolder
+import com.raros.vpn.WeakNetVpnService
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.debounce
 
@@ -191,7 +191,7 @@ fun HomeScreen(
                         TextButton(onClick = {
                             val intent = android.content.Intent(
                                 android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                android.net.Uri.parse("package:com.awu.weaknet")
+                                android.net.Uri.parse("package:com.raros")
                             )
                             ctx.startActivity(intent)
                         }) {

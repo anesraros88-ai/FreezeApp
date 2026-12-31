@@ -3,9 +3,9 @@
  * @date 2026-05-26
  * @desc 节流操控器：基于令牌桶的时间调度法，每会话独立速率控制
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.vpn.packet.IpPacket
+import com.raros.vpn.packet.IpPacket
 
 /**
  * 节流操控器（纯节流，不含延迟）。

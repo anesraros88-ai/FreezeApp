@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 周期性网络闪断调度器：基于取模时间在每个周期的末尾产生断开窗口
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
 /**
  * 周期性网络闪断调度器。

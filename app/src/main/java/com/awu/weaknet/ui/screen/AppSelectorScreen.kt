@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 应用选择器页面：展示已安装应用列表，支持搜索过滤和多选，确定哪些应用走 VPN
  */
-package com.awu.weaknet.ui.screen
+package com.raros.ui.screen
 
 import android.content.pm.PackageManager
 import androidx.compose.foundation.clickable
@@ -21,8 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.awu.weaknet.data.model.AppInfo
-import com.awu.weaknet.service.VpnStateHolder
+import com.raros.data.model.AppInfo
+import com.raros.service.VpnStateHolder
 
 @Composable
 fun AppSelectorScreen(

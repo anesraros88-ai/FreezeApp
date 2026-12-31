@@ -3,11 +3,11 @@
  * @date 2026-05-26
  * @desc UDP 会话管理器：基于四元组管理无状态的 UDP 会话，配合 UpstreamReader 轮询读取响应
  */
-package com.awu.weaknet.vpn.nat
+package com.raros.vpn.nat
 
 import android.net.VpnService
 import android.util.Log
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.nio.channels.DatagramChannel

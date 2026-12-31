@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc VPN 服务入口：建立 TUN 虚拟网卡、管理前台通知和整体生命周期
  */
-package com.awu.weaknet.vpn
+package com.raros.vpn
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -15,11 +15,11 @@ import android.os.Build
 import android.os.ParcelFileDescriptor
 import java.util.concurrent.atomic.AtomicBoolean
 import android.util.Log
-import com.awu.weaknet.MainActivity
-import com.awu.weaknet.R
-import com.awu.weaknet.data.model.NetworkProfile
-import com.awu.weaknet.service.VpnStateHolder
-import com.awu.weaknet.vpn.manipulation.ManipulationPipeline
+import com.raros.MainActivity
+import com.raros.R
+import com.raros.data.model.NetworkProfile
+import com.raros.service.VpnStateHolder
+import com.raros.vpn.manipulation.ManipulationPipeline
 import kotlinx.coroutines.*
 
 /**
@@ -92,7 +92,7 @@ class WeakNetVpnService : VpnService() {
             // Start floating window service (check overlay permission first)
             try {
                 if (android.provider.Settings.canDrawOverlays(this)) {
-                    val floatIntent = Intent(this, com.awu.weaknet.service.FloatingWindowService::class.java)
+                    val floatIntent = Intent(this, com.raros.service.FloatingWindowService::class.java)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         startForegroundService(floatIntent)
                     } else {
@@ -186,7 +186,7 @@ class WeakNetVpnService : VpnService() {
         VpnStateHolder.resetForRestart()
 
         try {
-            stopService(Intent(this, com.awu.weaknet.service.FloatingWindowService::class.java))
+            stopService(Intent(this, com.raros.service.FloatingWindowService::class.java))
         } catch (_: Exception) {}
 
         try {
@@ -244,6 +244,6 @@ class WeakNetVpnService : VpnService() {
         private const val TAG = "WeakNetVpnService"
         private const val CHANNEL_ID = "weaknet_vpn"
         private const val NOTIFICATION_ID = 1
-        const val ACTION_STOP = "com.awu.weaknet.STOP_VPN"
+        const val ACTION_STOP = "com.raros.STOP_VPN"
     }
 }

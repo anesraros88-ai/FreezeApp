@@ -3,13 +3,13 @@
  * @date 2026-05-26
  * @desc 操控管线：将多个包操控器（节流、重排、重发、丢包、篡改）串联执行
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.data.model.DelayModel
-import com.awu.weaknet.data.model.DnsFaultType
-import com.awu.weaknet.data.model.LossModel
-import com.awu.weaknet.data.model.NetworkCondition
-import com.awu.weaknet.vpn.packet.IpPacket
+import com.raros.data.model.DelayModel
+import com.raros.data.model.DnsFaultType
+import com.raros.data.model.LossModel
+import com.raros.data.model.NetworkCondition
+import com.raros.vpn.packet.IpPacket
 import kotlin.random.Random
 import kotlin.math.sqrt
 import kotlin.math.ln

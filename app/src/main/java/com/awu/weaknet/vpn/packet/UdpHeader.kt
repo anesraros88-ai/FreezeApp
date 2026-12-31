@@ -3,9 +3,9 @@
  * @date 2026-05-26
  * @desc UDP 头部解析器：从原始字节数组中解析端口号、长度等字段
  */
-package com.awu.weaknet.vpn.packet
+package com.raros.vpn.packet
 
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 
 class UdpHeader(private val buffer: ByteArray, private val offset: Int = 0) {
 

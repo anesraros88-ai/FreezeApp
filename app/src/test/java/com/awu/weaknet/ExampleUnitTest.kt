@@ -1,4 +1,4 @@
-package com.awu.weaknet
+package com.raros
 
 import org.junit.Test
 

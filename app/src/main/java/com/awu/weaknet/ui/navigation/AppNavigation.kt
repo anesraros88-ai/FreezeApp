@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 应用导航图：基于 Navigation Compose 管理主页面、配置列表、配置编辑和应用选择器之间的路由
  */
-package com.awu.weaknet.ui.navigation
+package com.raros.ui.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,9 +25,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.awu.weaknet.PermissionUiState
-import com.awu.weaknet.data.repository.ProfileRepository
-import com.awu.weaknet.ui.screen.*
+import com.raros.PermissionUiState
+import com.raros.data.repository.ProfileRepository
+import com.raros.ui.screen.*
 import kotlinx.coroutines.launch
 
 sealed class Screen(val route: String) {

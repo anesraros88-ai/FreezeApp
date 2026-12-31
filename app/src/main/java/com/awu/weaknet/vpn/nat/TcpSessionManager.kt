@@ -3,10 +3,10 @@
  * @date 2026-05-26
  * @desc TCP 会话管理器：基于四元组管理所有活跃的 TCP 会话，负责创建、查找和过期清理
  */
-package com.awu.weaknet.vpn.nat
+package com.raros.vpn.nat
 
 import android.net.VpnService
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 

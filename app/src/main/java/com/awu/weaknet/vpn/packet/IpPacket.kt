@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc IP 数据包封装：组合 IP 头部与原始字节，提供 TCP/UDP 头部懒加载解析和载荷提取
  */
-package com.awu.weaknet.vpn.packet
+package com.raros.vpn.packet
 
 data class IpPacket(
     val rawBytes: ByteArray,

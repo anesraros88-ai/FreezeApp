@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 应用主题配置：基于 Material 3 动态取色实现深色/浅色主题切换
  */
-package com.awu.weaknet.ui.theme
+package com.raros.ui.theme
 
 import android.app.Activity
 import android.os.Build

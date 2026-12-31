@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 字体排版定义：Material 3 Typography 配置
  */
-package com.awu.weaknet.ui.theme
+package com.raros.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

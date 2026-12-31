@@ -3,11 +3,11 @@
  * @date 2026-05-26
  * @desc TCP 会话状态管理：通过 CAS 原子操作管理连接状态（SYN_RECEIVED → ESTABLISHED → CLOSED）
  */
-package com.awu.weaknet.vpn.nat
+package com.raros.vpn.nat
 
 import android.net.VpnService
 import android.util.Log
-import com.awu.weaknet.util.ByteUtils
+import com.raros.util.ByteUtils
 import java.net.InetSocketAddress
 import java.nio.channels.SocketChannel
 import java.util.concurrent.atomic.AtomicInteger

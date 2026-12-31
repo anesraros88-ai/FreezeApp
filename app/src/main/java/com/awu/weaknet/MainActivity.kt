@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 应用主 Activity：管理 VPN 权限、通知权限、悬浮窗权限的申请流程和 Compose 导航
  */
-package com.awu.weaknet
+package com.raros
 
 import android.Manifest
 import android.content.Intent
@@ -20,9 +20,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.core.content.ContextCompat
-import com.awu.weaknet.ui.navigation.AppNavigation
-import com.awu.weaknet.ui.theme.WeakNetTheme
-import com.awu.weaknet.vpn.WeakNetVpnService
+import com.raros.ui.navigation.AppNavigation
+import com.raros.ui.theme.WeakNetTheme
+import com.raros.vpn.WeakNetVpnService
 
 class MainActivity : ComponentActivity() {
 

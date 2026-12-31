@@ -3,11 +3,11 @@
  * @date 2026-05-26
  * @desc 上游数据读取器：轮询所有 UDP 会话读取上游响应数据
  */
-package com.awu.weaknet.vpn.engine
+package com.raros.vpn.engine
 
 import android.util.Log
-import com.awu.weaknet.util.ByteUtils
-import com.awu.weaknet.vpn.nat.UdpSessionManager
+import com.raros.util.ByteUtils
+import com.raros.vpn.nat.UdpSessionManager
 import java.nio.ByteBuffer
 
 /**

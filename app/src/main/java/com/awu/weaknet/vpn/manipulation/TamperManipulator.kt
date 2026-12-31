@@ -3,11 +3,11 @@
  * @date 2026-05-26
  * @desc 篡改操控器：随机修改负载字节并重算校验和，模拟网络传输中的数据损坏
  */
-package com.awu.weaknet.vpn.manipulation
+package com.raros.vpn.manipulation
 
-import com.awu.weaknet.util.ByteUtils
-import com.awu.weaknet.vpn.packet.IpPacket
-import com.awu.weaknet.vpn.packet.TcpHeader
+import com.raros.util.ByteUtils
+import com.raros.vpn.packet.IpPacket
+import com.raros.vpn.packet.TcpHeader
 import kotlin.random.Random
 
 /**

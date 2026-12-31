@@ -3,20 +3,20 @@
  * @date 2026-05-26
  * @desc VPN 主线程编排器：协调 TUN 读写、TCP/UDP 会话管理、流量统计和断线调度
  */
-package com.awu.weaknet.vpn
+package com.raros.vpn
 
 import android.net.VpnService
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import com.awu.weaknet.data.model.TrafficStats
-import com.awu.weaknet.service.VpnStateHolder
-import com.awu.weaknet.vpn.engine.PacketProcessor
-import com.awu.weaknet.vpn.engine.PacketReader
-import com.awu.weaknet.vpn.engine.UpstreamReader
-import com.awu.weaknet.vpn.manipulation.DisconnectScheduler
-import com.awu.weaknet.vpn.manipulation.ManipulationPipeline
-import com.awu.weaknet.vpn.nat.TcpSessionManager
-import com.awu.weaknet.vpn.nat.UdpSessionManager
+import com.raros.data.model.TrafficStats
+import com.raros.service.VpnStateHolder
+import com.raros.vpn.engine.PacketProcessor
+import com.raros.vpn.engine.PacketReader
+import com.raros.vpn.engine.UpstreamReader
+import com.raros.vpn.manipulation.DisconnectScheduler
+import com.raros.vpn.manipulation.ManipulationPipeline
+import com.raros.vpn.nat.TcpSessionManager
+import com.raros.vpn.nat.UdpSessionManager
 import kotlinx.coroutines.*
 import java.io.FileInputStream
 import java.io.FileOutputStream

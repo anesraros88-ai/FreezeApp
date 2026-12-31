@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 颜色定义：Material 3 主题色板
  */
-package com.awu.weaknet.ui.theme
+package com.raros.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

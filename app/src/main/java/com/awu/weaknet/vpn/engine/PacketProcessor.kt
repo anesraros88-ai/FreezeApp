@@ -3,23 +3,23 @@
  * @date 2026-05-26
  * @desc 数据包处理核心引擎：实现用户态 TCP/IP 代理，负责协议转换、TCP 状态管理、操控管线调度
  */
-package com.awu.weaknet.vpn.engine
+package com.raros.vpn.engine
 
 import android.net.VpnService
 import android.util.Log
-import com.awu.weaknet.data.model.DnsFaultType
-import com.awu.weaknet.util.ByteUtils
-import com.awu.weaknet.vpn.manipulation.DisconnectScheduler
-import com.awu.weaknet.vpn.manipulation.ManipulationPipeline
-import com.awu.weaknet.vpn.nat.TcpSession
-import com.awu.weaknet.vpn.nat.TcpSessionManager
-import com.awu.weaknet.vpn.nat.TcpState
-import com.awu.weaknet.vpn.nat.UdpSessionManager
-import com.awu.weaknet.vpn.packet.IpFragmentReassembler
-import com.awu.weaknet.vpn.packet.IpHeader
-import com.awu.weaknet.vpn.packet.IpPacket
-import com.awu.weaknet.vpn.packet.TcpHeader
-import com.awu.weaknet.vpn.VpnConfig
+import com.raros.data.model.DnsFaultType
+import com.raros.util.ByteUtils
+import com.raros.vpn.manipulation.DisconnectScheduler
+import com.raros.vpn.manipulation.ManipulationPipeline
+import com.raros.vpn.nat.TcpSession
+import com.raros.vpn.nat.TcpSessionManager
+import com.raros.vpn.nat.TcpState
+import com.raros.vpn.nat.UdpSessionManager
+import com.raros.vpn.packet.IpFragmentReassembler
+import com.raros.vpn.packet.IpHeader
+import com.raros.vpn.packet.IpPacket
+import com.raros.vpn.packet.TcpHeader
+import com.raros.vpn.VpnConfig
 import java.io.FileOutputStream
 import java.net.InetSocketAddress
 import java.nio.ByteBuffer
@@ -82,7 +82,7 @@ class PacketProcessor(
     private val fragmentReassembler = IpFragmentReassembler()
 
     private val isDisconnected: Boolean get() = disconnectScheduler?.isDisconnected == true
-    private val isPaused: Boolean get() = com.awu.weaknet.service.VpnStateHolder.isPaused.value
+    private val isPaused: Boolean get() = com.raros.service.VpnStateHolder.isPaused.value
 
     fun processPacket(data: ByteArray, length: Int) {
         // 先尝试重组 IP 分片；非分片包直接返回原数据，分片未齐返回 null

@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc 网络条件数据模型：定义延迟、丢包、节流、重发、乱序、篡改、闪断、DNS 故障等参数
  */
-package com.awu.weaknet.data.model
+package com.raros.data.model
 
 enum class DelayModel { UNIFORM, GAUSSIAN, LONG_TAIL }
 enum class LossModel { RANDOM, BURST }

@@ -3,7 +3,7 @@
  * @date 2026-05-26
  * @desc VPN 虚拟网络配置常量：TUN 接口地址、MTU、缓冲区和 DNS 服务器等参数集中管理
  */
-package com.awu.weaknet.vpn
+package com.raros.vpn
 
 /**
  * VPN 虚拟网络配置常量，定义 TUN 接口地址、MTU、缓冲区和 DNS。
