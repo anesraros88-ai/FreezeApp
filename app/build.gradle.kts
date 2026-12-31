@@ -9,7 +9,6 @@ plugins {
 
 android {
     namespace = "com.raros"
-applicationId = "com.raros"
     compileSdk = 36
 
     defaultConfig {
@@ -21,6 +20,7 @@ applicationId = "com.raros"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+}
 
     signingConfigs {
         create("release") {
