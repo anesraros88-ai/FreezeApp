@@ -744,4 +744,36 @@ class PacketProcessor(
     }
 
     data class StatsSnapshot(
-        val bytesSent:
+        val bytesReceived: Long,
+        val packetsSent: Long,
+        val packetsReceived: Long,
+    )
+
+    fun getStats() = StatsSnapshot(
+        bytesSent = totalBytesSent.get(),
+        bytesReceived = totalBytesReceived.get(),
+        packetsSent = totalPacketsSent.get(),
+        packetsReceived = totalPacketsReceived.get(),
+    )
+
+    private fun flushPipelineForSession(sessionKey: String? = null) {
+        val flushed = if (sessionKey != null) {
+            pipeline.flushForSession(sessionKey)
+        } else pipeline.flush()
+        for (p in flushed.incoming) {
+            try { writeToTun(p.rawBytes) } catch (_: Exception) {}
+        }
+    }
+
+    private fun buildSessionKey(packet: IpPacket): String {
+        val ip = packet.ipHeader
+        val port = if (ip.isTcp) packet.tcpHeader?.let { "${it.sourcePort}:${it.destinationPort}" }
+            else packet.udpHeader?.let { "${it.sourcePort}:${it.destinationPort}" } ?: ""
+        return "${ip.sourceAddressString}:${ip.destinationAddressString}:$port:${ip.protocol}"
+    }
+
+    companion object {
+        private const val TAG = "NL-Pkt"
+        private const val MAX_PENDING_PER_SESSION = 1024 * 1024
+    }
+}
