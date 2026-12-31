@@ -99,14 +99,22 @@ class PacketProcessor(
     }
 
     private fun enqueueOrWrite(data: ByteArray) {
-        if (LagState.freezeActive.value) {
-            freezeQueue.add(data)
-            Log.d("FREEZE", "Enqueued packet, queue=${freezeQueue.size}")
-        } else {
-            writeToTunFragmented(data)
-        }
+    if (LagState.freezeActive.value) {
+        freezeQueue.add(data)
+        Log.d("FREEZE", "Enqueued packet, queue=${freezeQueue.size}")
+        try {
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                android.widget.Toast.makeText(
+                    vpnService.applicationContext,
+                    "Enqueued: ${freezeQueue.size}",
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
+        } catch (_: Exception) {}
+    } else {
+        writeToTunFragmented(data)
     }
-
+    }
     fun processPacket(data: ByteArray, length: Int) {
         val reassembled = fragmentReassembler.process(data, length) ?: return
         val packet = IpPacket.parse(reassembled)
