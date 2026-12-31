@@ -1,7 +1,7 @@
 /**
  * @author awu
  * @date 2026-05-26
- * @desc 应用主 Activity：管理 VPN 权限、通知权限、悬浮窗权限的申请流程和 Compose 导航
+ * @desc النشاط الرئيسي: إدارة أذونات VPN والإشعارات والنافذة العائمة والتنقل
  */
 package com.raros
 
@@ -20,28 +20,28 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.core.content.ContextCompat
+import com.raros.data.model.NetworkCondition
+import com.raros.data.model.NetworkProfile
+import com.raros.service.VpnStateHolder
 import com.raros.ui.navigation.AppNavigation
 import com.raros.ui.theme.WeakNetTheme
 import com.raros.vpn.WeakNetVpnService
 
 class MainActivity : ComponentActivity() {
 
-    // Permission state observable for Compose
     private val permissionState = mutableStateOf<PermissionUiState>(PermissionUiState.Idle)
     private val composePermissionState: State<PermissionUiState> get() = permissionState
 
-    // VPN permission
     private val vpnPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
             startVpnService()
         } else {
-            Toast.makeText(this, "需要 VPN 权限才能工作", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "مطلوب إذن VPN للعمل", Toast.LENGTH_SHORT).show()
         }
     }
 
-    // Runtime permissions (POST_NOTIFICATIONS on Android 13+)
     private val runtimePermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
@@ -54,17 +54,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Track if VPN start was pending after permission grant
     private var vpnStartPending = false
 
-    // Overlay permission
     private val overlayPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
         if (Settings.canDrawOverlays(this)) {
             checkAndStartVpn()
         } else {
-            Toast.makeText(this, "需要悬浮窗权限才能显示控制面板", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "مطلوب إذن النافذة العائمة", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -84,11 +82,10 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // Request runtime permissions on startup
         requestNeededPermissions()
     }
 
-    override fun onSaveInstanceState(outState: android.os.Bundle) {
+    override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_VPN_PENDING, vpnStartPending)
     }
@@ -104,7 +101,6 @@ class MainActivity : ComponentActivity() {
     private fun requestNeededPermissions() {
         val needed = mutableListOf<String>()
 
-        // POST_NOTIFICATIONS required on Android 13+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
@@ -122,7 +118,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun checkAndStartVpn() {
-        // Step 1: Check runtime permissions
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
@@ -132,8 +127,6 @@ class MainActivity : ComponentActivity() {
                 return
             }
         }
-
-        // Step 2: Check overlay permission
         checkOverlayAndStartVpn()
     }
 
@@ -142,8 +135,6 @@ class MainActivity : ComponentActivity() {
             requestOverlayPermission()
             return
         }
-
-        // Step 3: Request VPN permission
         requestVpnPermission()
     }
 
@@ -160,12 +151,26 @@ class MainActivity : ComponentActivity() {
         if (intent != null) {
             vpnPermissionLauncher.launch(intent)
         } else {
-            // Already prepared
             startVpnService()
         }
     }
 
     private fun startVpnService() {
+        // نعطي بروفايل افتراضي إذا ما كانش
+        if (VpnStateHolder.activeProfile.value == null) {
+            VpnStateHolder.setActiveProfile(
+                NetworkProfile(
+                    name = "Default",
+                    condition = NetworkCondition(
+                        delayMs = 0,
+                        jitterMs = 0,
+                        packetLossPercent = 0,
+                    ),
+                    description = "افتراضي"
+                )
+            )
+        }
+
         val intent = Intent(this, WeakNetVpnService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(intent)
@@ -179,16 +184,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/**
- * Permission UI state exposed to Compose layer.
- */
 sealed class PermissionUiState {
-    /** No permission request in progress */
     data object Idle : PermissionUiState()
-    /** Currently requesting these permissions */
     data class Requesting(val permissions: List<String>) : PermissionUiState()
-    /** All runtime permissions granted */
     data object Granted : PermissionUiState()
-    /** Some permissions denied */
     data class Denied(val permissions: List<String>) : PermissionUiState()
 }
