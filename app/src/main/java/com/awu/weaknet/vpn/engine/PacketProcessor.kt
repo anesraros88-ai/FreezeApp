@@ -742,8 +742,8 @@ class PacketProcessor(
         updateTcpChecksum(pkt, off, 20)
         writeToTun(pkt)
     }
-
-    data class StatsSnapshot(
+        data class StatsSnapshot(
+        val bytesSent: Long,
         val bytesReceived: Long,
         val packetsSent: Long,
         val packetsReceived: Long,
