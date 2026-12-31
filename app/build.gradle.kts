@@ -8,11 +8,12 @@ plugins {
 }
 
 android {
-    namespace = "com.awu.weaknet"
+    namespace = "com.raros"
+applicationId = "com.raros"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.awu.weaknet"
+        applicationId = "com.raros"
         minSdk = 23
         targetSdk = 36
         versionCode = 1
