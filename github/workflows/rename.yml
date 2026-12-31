@@ -1,0 +1,22 @@
+name: Rename Package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Replace package name
+        run: |
+          find . -type f \( -name "*.kt" -o -name "*.kts" -o -name "*.xml" \) -exec sed -i 's/com\.awu\.weaknet/com.raros/g' {} +
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add .
+          git commit -m "Rename package to com.raros" || echo "No changes"
+          git push
